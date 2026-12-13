@@ -101,6 +101,23 @@
         }
 
         index = nextIndex;
+        showCaption();
+    }
+
+    // The slides' captions (data-captions, in the order of data-slides; empty: no caption)
+    const slideCaption = document.getElementById("slide-caption");
+    const captionFor = new Map();
+    if (slideshow && slideshow.dataset.slides && slideshow.dataset.captions !== undefined) {
+        const srcs = slideshow.dataset.slides.split(",").map(src => src.trim());
+        const texts = slideshow.dataset.captions.split("|");
+        srcs.forEach((src, i) => captionFor.set(src, (texts[i] || "").trim()));
+    }
+    function showCaption() {
+        if (!slideCaption) return;
+        const img = images[index];
+        const text = img ? captionFor.get(img.dataset.baseSrc || img.getAttribute("src") || "") || "" : "";
+        slideCaption.textContent = text;
+        slideCaption.hidden = !text;
     }
 
     applyResponsiveSlideSources();
@@ -273,6 +290,44 @@
             }
         });
     }
+
+    // The Paramaribo Institute of Technology's virtual campus, inside this page on demand: the frame is made
+    // when the window opens and removed when it closes (nothing of the campus loads before that, and its
+    // 3D scene is freed). A local preview on a private address uses the institute's local client instead.
+    const campusDialog = document.getElementById("pit-campus");
+    const campusFrame = document.getElementById("pit-campus-frame");
+    const campusClose = document.getElementById("pit-campus-close");
+    const campusTab = document.getElementById("pit-campus-tab");
+    const privateHost = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(window.location.hostname);
+    const campusUrl = privateHost ? `http://${window.location.hostname}:5180/` : "https://pit.divengine.com/";
+    if (campusTab) campusTab.href = campusUrl;
+    function openCampus(event) {
+        if (!campusDialog || typeof campusDialog.showModal !== "function") return; // the link goes there instead
+        if (event) event.preventDefault();
+        if (!campusFrame.firstChild) {
+            const frame = document.createElement("iframe");
+            frame.src = campusUrl;
+            frame.title = "The virtual campus of the Paramaribo Institute of Technology";
+            frame.allow = "fullscreen; autoplay";
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            campusFrame.appendChild(frame);
+        }
+        campusDialog.showModal();
+        document.body.classList.add("pit-campus-on");
+    }
+    function closeCampus() {
+        if (!campusDialog) return;
+        if (campusDialog.open) campusDialog.close();
+    }
+    if (campusDialog) {
+        campusDialog.addEventListener("close", () => {
+            campusFrame.replaceChildren();
+            document.body.classList.remove("pit-campus-on");
+        });
+        campusDialog.addEventListener("click", (event) => { if (event.target === campusDialog) closeCampus(); });
+    }
+    if (campusClose) campusClose.addEventListener("click", closeCampus);
+    document.querySelectorAll("[data-pit-campus]").forEach(el => el.addEventListener("click", openCampus));
 
     // Loading overlay intentionally disabled for instant access.
 

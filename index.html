@@ -268,20 +268,37 @@
 	<!-- Hero -->
 	<section class="hero" id="home" aria-label="Introduction">
 		<div id="slideshow" aria-hidden="true"
-			data-slides="/slides/slide-01.webp,/slides/slide-02.webp,/slides/slide-03.webp">
+			data-slides="/slides/slide-01.webp,/slides/pit-01-plaza.webp,/slides/pit-02-people.webp,/slides/pit-03-residence.webp,/slides/pit-04-library.webp,/slides/pit-05-computing.webp"
+			data-captions="|Paramaribo Institute of Technology · its virtual campus|PIT · the plaza and its people|PIT · the Student Residence|PIT · inside the Library|PIT · a class in the Computing Lab">
 			<img src="/slides/slide-01.webp" decoding="async" fetchpriority="high" class="active" alt="">
 			<div class="header-tagline">&gt; Forming future software engineers _</div>
 		</div>
 		<div class="hero-overlay">
+			<p class="slide-caption" id="slide-caption" hidden></p>
 			<div class="hero-actions">
 				<button type="button" class="survey-open inline open-survey-trigger survey-open-hero"
 					id="open-survey-hero"><i class="fas fa-play" aria-hidden="true"></i>Start
 					here</button>
+				<button type="button" class="pit-campus-open" data-pit-campus><i class="fas fa-walking"
+						aria-hidden="true"></i>Walk the virtual campus</button>
 				<br />
 			</div>
 		</div>
 		
 	</section>
+
+	<dialog class="pit-campus" id="pit-campus" aria-labelledby="pit-campus-title">
+		<div class="pit-campus-bar">
+			<h2 id="pit-campus-title">Paramaribo Institute of Technology · virtual campus</h2>
+			<a class="pit-campus-tab" id="pit-campus-tab" href="https://pit.divengine.com/" target="_blank"
+				rel="noopener">Open in its own tab</a>
+			<button type="button" class="pit-campus-close" id="pit-campus-close" aria-label="Close the campus"><i
+					class="fas fa-times" aria-hidden="true"></i></button>
+		</div>
+		<div class="pit-campus-frame" id="pit-campus-frame"></div>
+		<p class="pit-campus-note">A concept in development: you visit it as a guest, and everyone you meet there is
+			simulated.</p>
+	</dialog>
 
 	<!-- Main content -->
 	<main class="page-shell" itemprop="mainContentOfPage">
@@ -289,6 +306,8 @@
 		<div class="hero-cta-mobile">
 			<button type="button" class="survey-open inline open-survey-trigger" id="open-survey-hero-mobile">Start
 				here</button>
+			<button type="button" class="pit-campus-open" data-pit-campus><i class="fas fa-walking"
+					aria-hidden="true"></i>Walk the virtual campus</button>
 		</div>
 		<section class="help-section chat-section" aria-label="Guidance in practice">
 			<div class="perspective-grid">
@@ -921,8 +940,8 @@
 			</div>
 
 			<div class="pit-actions">
-				<a class="pit-link pit-link-primary" href="https://pit.divengine.com/"><i class="fas fa-walking"
-						aria-hidden="true"></i>Explore the virtual campus</a>
+				<a class="pit-link pit-link-primary" href="https://pit.divengine.com/" data-pit-campus><i
+						class="fas fa-walking" aria-hidden="true"></i>Explore the virtual campus</a>
 				<a class="pit-link" href="https://divengine.com/"><i class="fas fa-building" aria-hidden="true"></i>About
 					Divengine Technologies</a>
 			</div>

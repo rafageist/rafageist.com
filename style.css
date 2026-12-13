@@ -2742,3 +2742,130 @@ button.survey-open i.fas.fa-play {
     color: var(--muted);
     font-size: 0.95rem;
 }
+
+/* The slides' captions and the way into the virtual campus */
+.slide-caption {
+    position: absolute;
+    left: clamp(0.8rem, 3vw, 2rem);
+    bottom: clamp(0.8rem, 3vw, 1.6rem);
+    margin: 0;
+    padding: 0.35rem 0.7rem;
+    background: rgba(20, 24, 32, 0.72);
+    color: #fff7ee;
+    font-size: 0.9rem;
+    text-align: left;
+    z-index: 2;
+}
+
+.pit-campus-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid #fff7ee;
+    background: rgba(20, 24, 32, 0.72);
+    color: #fff7ee;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 4px 4px 1px rgba(0, 0, 0, 0.25);
+}
+
+.hero-cta-mobile .pit-campus-open {
+    border-color: var(--accent);
+    background: var(--panel);
+    color: var(--accent);
+}
+
+.pit-campus-open:focus-visible,
+.pit-campus-close:focus-visible,
+.pit-campus-tab:focus-visible {
+    outline: 3px solid var(--glossary-link);
+    outline-offset: 3px;
+}
+
+.pit-campus {
+    width: min(1200px, 96vw);
+    height: min(820px, 92vh);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    display: none;
+    flex-direction: column;
+}
+
+.pit-campus[open] {
+    display: flex;
+}
+
+.pit-campus::backdrop {
+    background: rgba(12, 15, 22, 0.7);
+}
+
+.pit-campus-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.pit-campus-bar h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.pit-campus-tab {
+    color: var(--glossary-link);
+    font-size: 0.9rem;
+}
+
+.pit-campus-close {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    width: 2.2rem;
+    height: 2.2rem;
+    cursor: pointer;
+}
+
+.pit-campus-frame {
+    flex: 1;
+    min-height: 0;
+}
+
+.pit-campus-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.pit-campus-note {
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+body.pit-campus-on {
+    overflow: hidden;
+}
+
+@media (max-width: 500px) {
+    .slide-caption {
+        top: 0.6rem;
+        bottom: auto;
+        font-size: 0.8rem;
+    }
+
+    .pit-campus {
+        width: 100vw;
+        height: 100dvh;
+    }
+
+    .pit-campus-tab {
+        display: none;
+    }
+}
