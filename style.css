@@ -2693,3 +2693,52 @@ button.survey-open i.fas.fa-play {
         object-fit: cover;
     }
 }
+
+/* The Paramaribo Institute of Technology: the project, its state and the way to its campus */
+.pit-lead {
+    max-width: 62ch;
+    color: var(--text);
+}
+
+.pit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+}
+
+.pit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: var(--panel);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 4px 4px 1px rgba(0, 0, 0, 0.25);
+}
+
+.pit-link-primary {
+    border-color: #378152;
+    background: #378152;
+    color: #fff7ee;
+}
+
+.pit-link:hover,
+.pit-link:focus-visible {
+    transform: translate(1px, 1px);
+    box-shadow: 3px 3px 1px rgba(0, 0, 0, 0.25);
+}
+
+.pit-link:focus-visible {
+    outline: 3px solid var(--glossary-link);
+    outline-offset: 3px;
+}
+
+.pit-note {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}

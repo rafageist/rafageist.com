@@ -24,6 +24,9 @@ The mentor evaluates reasoning and decisions. Feedback can be critical. Progress
 ## Why GitHub is part of the process
 GitHub is the primary workspace for organization, documentation, and feedback. Repositories, issues, and commit history make the work visible, reviewable, and traceable over time.
 
+## The project I am building
+The Paramaribo Institute of Technology (https://pit.divengine.com/) carries this way of working into an online institute for computing, with a virtual campus in Paramaribo. It is built at Divengine Technologies (https://divengine.com/) and is in development: a first alpha with invited adults is planned for the end of 2026.
+
 ## Where to go next
 Deeper explanations live in the /documentation folder:
 
