@@ -119,6 +119,7 @@
         slideCaption.textContent = text;
         slideCaption.hidden = !text;
     }
+    showCaption();
 
     applyResponsiveSlideSources();
 
